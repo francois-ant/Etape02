@@ -1,46 +1,67 @@
-#include <iostream>
-using namespace std;
 #include "Time.h"
 
 namespace planning
 {
-  /********** Constructeurs et destructeur **********/
-  Time::Time() : hour(0), minute(0)
+  Time::Time()
   {
-    cout << ">>> Time : constructeur par defaut" << endl;
+    cout << "Constructeur par defaut de Time" << endl;
+    hour = 0;
+    minute = 0;
   }
 
-  Time::Time(int h, int m) : hour(h), minute(m)
+  // Constructeur d'initialisation : heure de la journee (ex : 8h05)
+  Time::Time(int h, int m)
   {
-    cout << ">>> Time : constructeur d'initialisation (instant)" << endl;
+    cout << "Constructeur d'initialisation de Time (heure, minute)" << endl;
+    hour = h;
+    minute = m;
   }
 
-  Time::Time(int minutes) : hour(minutes / 60), minute(minutes % 60)
+  // Constructeur d'initialisation : duree exprimee en minutes (ex : 135 -> 2h15)
+  Time::Time(int d)
   {
-    cout << ">>> Time : constructeur d'initialisation (duree)" << endl;
+    cout << "Constructeur d'initialisation de Time (duree)" << endl;
+    hour = d / 60;
+    minute = d % 60;
   }
 
-  Time::Time(const Time& t) : hour(t.hour), minute(t.minute)
+  Time::Time(const Time& t)
   {
-    cout << ">>> Time : constructeur de copie" << endl;
+    cout << "Constructeur de copie de Time" << endl;
+    hour = t.hour;
+    minute = t.minute;
   }
 
   Time::~Time()
   {
-    cout << ">>> Time : destructeur" << endl;
+    cout << "Destructeur de Time" << endl;
   }
 
-  /********** Setters / getters **********/
-  void Time::setHour(int h)   { hour = h; }
-  int  Time::getHour() const  { return hour; }
-  void Time::setMinute(int m) { minute = m; }
-  int  Time::getMinute() const { return minute; }
+  void Time::setHour(int h)
+  {
+    hour = h;
+  }
 
-  /********** Affichage **********/
+  void Time::setMinute(int m)
+  {
+    minute = m;
+  }
+
+  int Time::getHour() const
+  {
+    return hour;
+  }
+
+  int Time::getMinute() const
+  {
+    return minute;
+  }
+
+  // Affichage sous la forme XXhXX (ex : 8h05)
   void Time::display() const
   {
     cout << hour << "h";
-    if (minute < 10) cout << "0";   // minutes toujours sur 2 chiffres
+    if (minute < 10) cout << "0";
     cout << minute;
   }
 }
