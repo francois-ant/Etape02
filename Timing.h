@@ -1,42 +1,43 @@
 #ifndef TIMING_H
 #define TIMING_H
 
+#include <iostream>
 #include <string>
+using namespace std;
+
 #include "Time.h"
 
 namespace planning
 {
   class Timing
   {
-    public:
-      // Jours de la semaine (variables statiques constantes)
-      static const std::string MONDAY;
-      static const std::string TUESDAY;
-      static const std::string WEDNESDAY;
-      static const std::string THURSDAY;
-      static const std::string FRIDAY;
-      static const std::string SATURDAY;
-      static const std::string SUNDAY;
-
     private:
-      std::string day;
-      Time start;       // agregation par valeur
-      Time duration;    // agregation par valeur
+      string day;
+      Time start;
+      Time duration;
 
     public:
+      static const string MONDAY;
+      static const string TUESDAY;
+      static const string WEDNESDAY;
+      static const string THURSDAY;
+      static const string FRIDAY;
+      static const string SATURDAY;
+      static const string SUNDAY;
+
       Timing();
-      Timing(const std::string& d, const Time& s, const Time& dur);
+      Timing(const string& d, const Time& s, const Time& dur);
       Timing(const Timing& t);
       ~Timing();
 
-      void setDay(const std::string& d);
-      const std::string& getDay() const;
+      void setDay(const string& d);
       void setStart(const Time& s);
-      const Time& getStart() const;
       void setDuration(const Time& d);
+      const string& getDay() const;
+      const Time& getStart() const;
       const Time& getDuration() const;
 
-      void display() const;   // affiche : Mardi a 8h20 (2h00)
+      void display() const;
   };
 }
 
