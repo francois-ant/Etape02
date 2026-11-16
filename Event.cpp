@@ -1,39 +1,91 @@
-#ifndef EVENT_H
-#define EVENT_H
-
-#include "Timing.h"
+#include <string.h>
+#include "Event.h"
 
 namespace planning
 {
-  class Event
+  int Event::currentCode = 1;
+
+  Event::Event()
   {
-    public:
-      static int currentCode;   // indice courant "global" pour generer des codes uniques
+    cout << "Constructeur par defaut de Event" << endl;
+    code = 0;
+    title = new char[1];
+    strcpy(title, "");
+    timing = nullptr;
+  }
 
-    private:
-      int code;
-      char* title;       // chaine allouee dynamiquement (pas de string a cette etape)
-      Timing* timing;    // agregation par reference : nullptr si non planifie
+  Event::Event(int c, const char* t)
+  {
+    cout << "Constructeur d'initialisation de Event" << endl;
+    code = c;
+    title = new char[strlen(t) + 1];
+    strcpy(title, t);
+    timing = nullptr;
+  }
 
-    public:
-      Event();
-      Event(int c, const char* t);
-      Event(const Event& e);
-      ~Event();
+  Event::Event(const Event& e)
+  {
+    cout << "Constructeur de copie de Event" << endl;
+    code = e.code;
+    title = new char[strlen(e.title) + 1];
+    strcpy(title, e.title);
+    if (e.timing != nullptr) timing = new Timing(*e.timing);
+    else timing = nullptr;
+  }
 
-      void setCode(int c);
-      int  getCode() const;
+  Event::~Event()
+  {
+    cout << "Destructeur de Event" << endl;
+    delete[] title;
+    if (timing != nullptr) delete timing;
+  }
 
-      void setTitle(const char* t);
-      const char* getTitle() const;
+  void Event::setCode(int c)
+  {
+    code = c;
+  }
 
-      void setTiming(const Timing& t);
-      // ATTENTION : si timing == nullptr, ce getter ne sait rien retourner
-      // (cas d'erreur traite a l'etape 5 avec une exception)
-      const Timing& getTiming() const;
+  void Event::setTitle(const char* t)
+  {
+    char* newTitle = new char[strlen(t) + 1];
+    strcpy(newTitle, t);
+    delete[] title;
+    title = newTitle;
+  }
 
-      void display() const;
-  };
+  void Event::setTiming(const Timing& t)
+  {
+    Timing* newTiming = new Timing(t);
+    if (timing != nullptr) delete timing;
+    timing = newTiming;
+  }
+
+  int Event::getCode() const
+  {
+    return code;
+  }
+
+  const char* Event::getTitle() const
+  {
+    return title;
+  }
+
+  // Si timing vaut nullptr, getTiming() ne sait rien retourner :
+  // ce cas d'erreur est traite a l'etape 5 (exceptions).
+  const Timing& Event::getTiming() const
+  {
+    return *timing;
+  }
+
+  // Affichage : [code=17] Labo C++ (Timing : Mardi a 10h30 (2h00))
+  void Event::display() const
+  {
+    cout << "[code=" << code << "] " << title;
+    if (timing != nullptr)
+    {
+      cout << " (Timing : ";
+      timing->display();
+      cout << ")";
+    }
+  }
 }
-
-#endif
