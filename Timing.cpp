@@ -1,51 +1,67 @@
-#include <iostream>
-using namespace std;
 #include "Timing.h"
 
 namespace planning
 {
-  /********** Variables statiques **********/
-  const string Timing::MONDAY    = "Lundi";
-  const string Timing::TUESDAY   = "Mardi";
+  const string Timing::MONDAY = "Lundi";
+  const string Timing::TUESDAY = "Mardi";
   const string Timing::WEDNESDAY = "Mercredi";
-  const string Timing::THURSDAY  = "Jeudi";
-  const string Timing::FRIDAY    = "Vendredi";
-  const string Timing::SATURDAY  = "Samedi";
-  const string Timing::SUNDAY    = "Dimanche";
+  const string Timing::THURSDAY = "Jeudi";
+  const string Timing::FRIDAY = "Vendredi";
+  const string Timing::SATURDAY = "Samedi";
+  const string Timing::SUNDAY = "Dimanche";
 
-  /********** Constructeurs et destructeur **********/
-  // start et duration sont construits automatiquement (constructeur par defaut de Time)
-  Timing::Timing() : day(MONDAY)
+  Timing::Timing()
   {
-    cout << ">>> Timing : constructeur par defaut" << endl;
+    cout << "Constructeur par defaut de Timing" << endl;
+    day = "";
   }
 
-  Timing::Timing(const string& d, const Time& s, const Time& dur)
-    : day(d), start(s), duration(dur)
+  Timing::Timing(const string& d, const Time& s, const Time& dur) : day(d), start(s), duration(dur)
   {
-    cout << ">>> Timing : constructeur d'initialisation" << endl;
+    cout << "Constructeur d'initialisation de Timing" << endl;
   }
 
-  // start et duration sont copies via le constructeur de copie de Time
   Timing::Timing(const Timing& t) : day(t.day), start(t.start), duration(t.duration)
   {
-    cout << ">>> Timing : constructeur de copie" << endl;
+    cout << "Constructeur de copie de Timing" << endl;
   }
 
   Timing::~Timing()
   {
-    cout << ">>> Timing : destructeur" << endl;
+    cout << "Destructeur de Timing" << endl;
   }
 
-  /********** Setters / getters **********/
-  void Timing::setDay(const string& d)      { day = d; }
-  const string& Timing::getDay() const      { return day; }
-  void Timing::setStart(const Time& s)      { start = s; }
-  const Time& Timing::getStart() const      { return start; }
-  void Timing::setDuration(const Time& d)   { duration = d; }
-  const Time& Timing::getDuration() const   { return duration; }
+  void Timing::setDay(const string& d)
+  {
+    day = d;
+  }
 
-  /********** Affichage **********/
+  void Timing::setStart(const Time& s)
+  {
+    start = s;
+  }
+
+  void Timing::setDuration(const Time& d)
+  {
+    duration = d;
+  }
+
+  const string& Timing::getDay() const
+  {
+    return day;
+  }
+
+  const Time& Timing::getStart() const
+  {
+    return start;
+  }
+
+  const Time& Timing::getDuration() const
+  {
+    return duration;
+  }
+
+  // Affichage : Mardi a 10h30 (2h00)
   void Timing::display() const
   {
     cout << day << " a ";
