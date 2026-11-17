@@ -9,7 +9,7 @@ namespace planning
     minute = 0;
   }
 
-  // Constructeur d'initialisation : heure de la journee (ex : 8h05)
+  // Constructeur d'initialisation : heure de la journee 
   Time::Time(int h, int m)
   {
     cout << "Constructeur d'initialisation de Time (heure, minute)" << endl;
@@ -17,7 +17,7 @@ namespace planning
     minute = m;
   }
 
-  // Constructeur d'initialisation : duree exprimee en minutes (ex : 135 -> 2h15)
+  // Constructeur d'initialisation : duree exprimee en minutes
   Time::Time(int d)
   {
     cout << "Constructeur d'initialisation de Time (duree)" << endl;
@@ -57,7 +57,7 @@ namespace planning
     return minute;
   }
 
-  // Affichage sous la forme XXhXX (ex : 8h05)
+  // Affichage sous la forme XXhXX 
   void Time::display() const
   {
     cout << hour << "h";

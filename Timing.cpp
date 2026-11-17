@@ -61,7 +61,7 @@ namespace planning
     return duration;
   }
 
-  // Affichage : Mardi a 10h30 (2h00)
+  // Affichage : Mardi a 10h30 
   void Timing::display() const
   {
     cout << day << " a ";
